@@ -2,7 +2,7 @@
 
 ## Предварительные требования
 
-- Домен: **kotokod.ru** направлен на сервер 91.197.99.37
+- Домен: **kotokodik.ru** направлен на сервер 91.197.99.37
 - Docker установлен на сервере
 - Nginx установлен на сервере
 - Доступ к серверу по SSH
@@ -36,7 +36,7 @@ nano ~/apps/kotokodik/.env.production
 ```env
 # App
 NODE_ENV=production
-NEXT_PUBLIC_URL=https://kotokod.ru
+NEXT_PUBLIC_URL=https://kotokodik.ru
 PORT=3003
 
 # Database
@@ -85,7 +85,7 @@ sudo systemctl reload nginx
 ### 4. Настройка SSL (Let's Encrypt)
 
 ```bash
-sudo certbot --nginx -d kotokod.ru -d www.kotokod.ru
+sudo certbot --nginx -d kotokodik.ru -d www.kotokodik.ru
 ```
 
 ### 5. Деплой приложения
@@ -126,7 +126,7 @@ docker ps | grep kotokodik
 docker logs kotokodik --tail 50 -f
 ```
 
-Откройте в браузере: https://kotokod.ru
+Откройте в браузере: https://kotokodik.ru
 
 ## Обновление приложения
 
