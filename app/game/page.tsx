@@ -190,7 +190,7 @@ export default function GamePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-4 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-purple-50 p-4 dark:from-gray-900 dark:to-gray-800">
       <div className="mx-auto max-w-7xl">
         <div className="mb-4 text-center">
           <h1 className="text-4xl font-bold text-gray-800 dark:text-white">
@@ -281,7 +281,7 @@ export default function GamePage() {
               <div className="mb-4">
                 <button
                   onClick={switchToPlayMode}
-                  className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-green-600 hover:to-emerald-700 hover:shadow-xl"
+                  className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-linear-to-r from-green-500 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-green-600 hover:to-emerald-700 hover:shadow-xl"
                 >
                   <span className="text-3xl">🎮</span>
                   <span>Готово! Играть →</span>
@@ -378,7 +378,7 @@ export default function GamePage() {
                 {isVictory && hasNextLevel(currentLevelId) && (
                   <button
                     onClick={handleNextLevel}
-                    className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-green-600 hover:to-emerald-700 hover:shadow-xl animate-pulse"
+                    className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-linear-to-r from-green-500 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-green-600 hover:to-emerald-700 hover:shadow-xl animate-pulse"
                   >
                     <span className="text-3xl">🎉</span>
                     <span>Следующий уровень →</span>
@@ -387,7 +387,7 @@ export default function GamePage() {
 
                 {/* Сообщение о завершении всех уровней */}
                 {isVictory && !hasNextLevel(currentLevelId) && (
-                  <div className="rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 p-6 text-center">
+                  <div className="rounded-xl bg-linear-to-r from-yellow-400 to-orange-500 p-6 text-center">
                     <p className="text-2xl font-black text-white">
                       🎉 Все уровни пройдены! 🎉
                     </p>
@@ -400,7 +400,7 @@ export default function GamePage() {
                 {/* Кнопка возврата в режим разработки */}
                 <button
                   onClick={switchToDevelopmentMode}
-                  className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-blue-600 hover:to-indigo-700 hover:shadow-xl"
+                  className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-linear-to-r from-blue-500 to-indigo-600 px-6 py-4 text-xl font-black text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:from-blue-600 hover:to-indigo-700 hover:shadow-xl"
                 >
                   <span className="text-3xl">💻</span>
                   <span>← Изменить код</span>

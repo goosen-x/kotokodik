@@ -189,7 +189,7 @@ export default function GameCanvas({
       {/* Экран победы */}
       {isVictory && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-lg animate-in fade-in duration-500">
-          <div className="bg-gradient-to-br from-yellow-300 to-orange-400 px-12 py-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-500 border-4 border-yellow-500">
+          <div className="bg-linear-to-br from-yellow-300 to-orange-400 px-12 py-8 rounded-3xl shadow-2xl text-center animate-in zoom-in duration-500 border-4 border-yellow-500">
             <div className="text-8xl mb-4 animate-bounce">🎉</div>
             <h2 className="text-5xl font-black text-white mb-3 drop-shadow-lg">ПОБЕДА!</h2>
             <p className="text-xl text-white font-bold drop-shadow">Кот поймал рыбку!</p>
