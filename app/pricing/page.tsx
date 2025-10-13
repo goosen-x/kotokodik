@@ -102,13 +102,13 @@ async function PricingPageClient({ userId }: { userId?: string }) {
             Популярный
           </div>
           <CardHeader>
-            <CardTitle className="text-2xl">Ежемесячная</CardTitle>
-            <CardDescription>Гибкая подписка</CardDescription>
+            <CardTitle className="text-2xl">На 1 месяц</CardTitle>
+            <CardDescription>Доступ на 30 дней</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="text-3xl font-bold">
               299₽
-              <span className="text-base font-normal text-muted-foreground">/месяц</span>
+              <span className="text-base font-normal text-muted-foreground"> за месяц</span>
             </div>
 
             <ul className="space-y-3">
@@ -130,7 +130,7 @@ async function PricingPageClient({ userId }: { userId?: string }) {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>Отмена в любое время</span>
+                <span>Единоразовая оплата</span>
               </li>
             </ul>
           </CardContent>
@@ -153,13 +153,13 @@ async function PricingPageClient({ userId }: { userId?: string }) {
         {/* YEARLY Plan */}
         <Card className="border-2">
           <CardHeader>
-            <CardTitle className="text-2xl">Годовая</CardTitle>
+            <CardTitle className="text-2xl">На 12 месяцев</CardTitle>
             <CardDescription>Лучшее предложение</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="text-3xl font-bold">
               2990₽
-              <span className="text-base font-normal text-muted-foreground">/год</span>
+              <span className="text-base font-normal text-muted-foreground"> за год</span>
             </div>
 
             <div className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300 px-3 py-1 rounded text-sm font-medium inline-block">
@@ -169,7 +169,7 @@ async function PricingPageClient({ userId }: { userId?: string }) {
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="font-medium">Всё из ежемесячного плана</span>
+                <span className="font-medium">Всё из месячного плана</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
@@ -181,7 +181,7 @@ async function PricingPageClient({ userId }: { userId?: string }) {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>Приоритетная поддержка</span>
+                <span>Единоразовая оплата</span>
               </li>
             </ul>
           </CardContent>
@@ -206,10 +206,10 @@ async function PricingPageClient({ userId }: { userId?: string }) {
         <h2 className="text-2xl font-bold mb-6">Часто задаваемые вопросы</h2>
         <div className="max-w-3xl mx-auto space-y-6 text-left">
           <div>
-            <h3 className="font-semibold mb-2">Можно ли отменить подписку?</h3>
+            <h3 className="font-semibold mb-2">Нужно ли продлевать доступ?</h3>
             <p className="text-muted-foreground">
-              Да, вы можете отменить подписку в любое время. Доступ сохранится до конца
-              оплаченного периода.
+              Доступ предоставляется единоразово на выбранный период (1 или 12 месяцев).
+              По истечении срока вы можете снова приобрести доступ на нужный период.
             </p>
           </div>
           <div>

@@ -199,7 +199,6 @@ export default async function ProfilePage() {
                     plan: subscription.plan,
                     status: subscription.status,
                     currentPeriodEnd: subscription.currentPeriodEnd,
-                    cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
                     amount: subscription.amount?.toString(),
                     currency: subscription.currency || undefined,
                   }
