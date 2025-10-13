@@ -36,5 +36,6 @@ COPY --from=builder /app/prisma ./prisma
 
 EXPOSE 3003
 ENV PORT=3003
+ENV HOSTNAME="0.0.0.0"
 
 CMD ["pnpm", "start"]
