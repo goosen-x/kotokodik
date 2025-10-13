@@ -12,17 +12,8 @@ type GameMode = 'development' | 'play';
 export default function GamePage() {
   const [currentLevelId, setCurrentLevelId] = useState<number>(1);
   const [isVictory, setIsVictory] = useState(false);
-
-  // Получаем текущий уровень
-  const currentLevel = getLevelById(currentLevelId);
-  if (!currentLevel) {
-    return <div>Уровень не найден</div>;
-  }
-
-  const [catPosition, setCatPosition] = useState<Position>(
-    currentLevel.catStartPosition
-  );
-  const [playerCode, setPlayerCode] = useState<string>(currentLevel.initialCode);
+  const [catPosition, setCatPosition] = useState<Position>({ x: 0, y: 0 });
+  const [playerCode, setPlayerCode] = useState<string>('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [gameMode, setGameMode] = useState<GameMode>('development');
   const [currentHintIndex, setCurrentHintIndex] = useState(0);
@@ -30,6 +21,21 @@ export default function GamePage() {
     ((key: string) => void) | null
   >(null);
   const editorRef = useRef<any>(null);
+
+  // Получаем текущий уровень
+  const currentLevel = getLevelById(currentLevelId);
+
+  // Инициализируем состояние при загрузке или смене уровня
+  useEffect(() => {
+    if (currentLevel) {
+      setCatPosition(currentLevel.catStartPosition);
+      setPlayerCode(currentLevel.initialCode);
+      setValidationError(null);
+      setGameMode('development');
+      setCurrentHintIndex(0);
+      setIsVictory(false);
+    }
+  }, [currentLevelId, currentLevel]);
 
   // Обработка клавиш - работает ТОЛЬКО в режиме игры
   useEffect(() => {
@@ -48,15 +54,10 @@ export default function GamePage() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [gameMode, userOnKeyDown]);
 
-  // Сброс состояния при смене уровня
-  useEffect(() => {
-    setCatPosition(currentLevel.catStartPosition);
-    setPlayerCode(currentLevel.initialCode);
-    setValidationError(null);
-    setGameMode('development');
-    setCurrentHintIndex(0);
-    setIsVictory(false);
-  }, [currentLevelId]);
+  // Early return ПОСЛЕ всех хуков
+  if (!currentLevel) {
+    return <div>Уровень не найден</div>;
+  }
 
   const switchToPlayMode = () => {
     // Валидация кода

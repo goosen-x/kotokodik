@@ -101,7 +101,8 @@ export function verifyWebhookSignature(payload: string, signature: string): bool
   }
 
   try {
-    const crypto = require('crypto');
+    // Use dynamic import for Node.js crypto module
+    const crypto = eval('require')('crypto');
     const expectedSignature = crypto
       .createHmac('sha256', LAVA_WEBHOOK_SECRET)
       .update(payload)
