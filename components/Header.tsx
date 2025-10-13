@@ -1,0 +1,33 @@
+import { auth } from '@/lib/auth';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { UserMenu } from '@/components/UserMenu';
+
+export async function Header() {
+  const session = await auth();
+
+  return (
+    <header className="border-b">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <Link href="/" className="text-xl font-bold">
+          Котокод
+        </Link>
+
+        <nav className="flex items-center gap-4">
+          {session?.user ? (
+            <UserMenu user={session.user} />
+          ) : (
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" asChild>
+                <Link href="/api/auth/signin">Войти</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/api/auth/signin">Зарегистрироваться</Link>
+              </Button>
+            </div>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
