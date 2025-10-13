@@ -89,30 +89,18 @@ export async function createSubscriptionInvoice(params: {
 }
 
 /**
- * Verify webhook signature
+ * Verify webhook API key
  *
- * Lava.top sends a signature in webhook requests to verify authenticity.
- * This function validates the signature against the webhook secret.
+ * Lava.top sends API key in X-Api-Key header for authentication.
+ * This function validates the key against the webhook secret.
  */
-export function verifyWebhookSignature(payload: string, signature: string): boolean {
+export function verifyWebhookApiKey(apiKey: string): boolean {
   if (!LAVA_WEBHOOK_SECRET) {
     console.error('LAVA_WEBHOOK_SECRET not configured');
     return false;
   }
 
-  try {
-    // Use dynamic import for Node.js crypto module
-    const crypto = eval('require')('crypto');
-    const expectedSignature = crypto
-      .createHmac('sha256', LAVA_WEBHOOK_SECRET)
-      .update(payload)
-      .digest('hex');
-
-    return signature === expectedSignature;
-  } catch (error) {
-    console.error('Failed to verify webhook signature:', error);
-    return false;
-  }
+  return apiKey === LAVA_WEBHOOK_SECRET;
 }
 
 /**

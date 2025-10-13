@@ -7,13 +7,15 @@
  * Handles payment success, recurring payments, and subscription cancellations.
  *
  * Security:
- * - Verifies webhook signature
+ * - Verifies webhook API key from X-Api-Key header
  * - IP whitelist: 158.160.60.174 (configured in Nginx)
+ *
+ * Documentation: https://developers.lava.top/
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  verifyWebhookSignature,
+  verifyWebhookApiKey,
   parseLavaWebhook,
   calculateSubscriptionEndDate,
 } from '@/lib/lava';
@@ -21,17 +23,19 @@ import { prisma } from '@/lib/prisma';
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Get raw body and signature
-    const rawBody = await req.text();
-    const signature = req.headers.get('x-lava-signature') || '';
+    // 1. Get API key from header
+    const apiKey = req.headers.get('x-api-key') || '';
 
-    // 2. Verify webhook signature
-    if (!verifyWebhookSignature(rawBody, signature)) {
-      console.error('Invalid webhook signature');
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+    // 2. Verify webhook API key
+    if (!verifyWebhookApiKey(apiKey)) {
+      console.error('Invalid webhook API key');
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // 3. Parse webhook payload
+    // 3. Get raw body
+    const rawBody = await req.text();
+
+    // 4. Parse webhook payload
     const payload = JSON.parse(rawBody);
     const event = parseLavaWebhook(payload);
 
@@ -41,7 +45,7 @@ export async function POST(req: NextRequest) {
       status: event.status,
     });
 
-    // 4. Find the invoice in database
+    // 5. Find the invoice in database
     const invoice = await prisma.invoice.findUnique({
       where: { lavaInvoiceId: event.invoice_id },
       include: { user: true },
@@ -52,7 +56,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
     }
 
-    // 5. Handle different webhook events
+    // 6. Handle different webhook events
     switch (event.event) {
       case 'payment.success':
         await handlePaymentSuccess(event, invoice);
@@ -70,7 +74,7 @@ export async function POST(req: NextRequest) {
         console.log('Unhandled webhook event:', event.event);
     }
 
-    // 6. Return success response
+    // 7. Return success response
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Webhook processing error:', error);
