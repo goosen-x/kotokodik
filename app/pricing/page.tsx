@@ -42,16 +42,6 @@ async function PricingPageClient({ userId }: { userId?: string }) {
     hasActiveSubscription = !!subscription;
   }
 
-  const handleSubscribe = async (plan: 'MONTHLY' | 'YEARLY') => {
-    'use server';
-
-    if (!userId) {
-      redirect('/api/auth/signin?callbackUrl=/pricing');
-    }
-
-    // This will be handled by client-side JavaScript
-  };
-
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
@@ -61,7 +51,7 @@ async function PricingPageClient({ userId }: { userId?: string }) {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {/* FREE Plan */}
         <Card className="border-2">
           <CardHeader>
@@ -96,19 +86,19 @@ async function PricingPageClient({ userId }: { userId?: string }) {
           </CardFooter>
         </Card>
 
-        {/* MONTHLY Plan */}
+        {/* PREMIUM Plan */}
         <Card className="border-2 border-primary relative">
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">
-            Популярный
+            Полный доступ
           </div>
           <CardHeader>
-            <CardTitle className="text-2xl">На 1 месяц</CardTitle>
-            <CardDescription>Доступ на 30 дней</CardDescription>
+            <CardTitle className="text-2xl">Premium</CardTitle>
+            <CardDescription>Год обучения программированию</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="text-3xl font-bold">
-              299₽
-              <span className="text-base font-normal text-muted-foreground"> за месяц</span>
+              400₽
+              <span className="text-base font-normal text-muted-foreground"> на 12 месяцев</span>
             </div>
 
             <ul className="space-y-3">
@@ -122,7 +112,7 @@ async function PricingPageClient({ userId }: { userId?: string }) {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>Продвинутые концепции JS</span>
+                <span>Продвинутые концепции JavaScript</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
@@ -130,6 +120,10 @@ async function PricingPageClient({ userId }: { userId?: string }) {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
+                <span>Доступ на 12 месяцев</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
                 <span>Единоразовая оплата</span>
               </li>
             </ul>
@@ -141,60 +135,8 @@ async function PricingPageClient({ userId }: { userId?: string }) {
               </Button>
             ) : (
               <form action="/api/checkout/create-invoice" method="POST" className="w-full">
-                <input type="hidden" name="plan" value="MONTHLY" />
                 <Button type="submit" className="w-full">
-                  Оформить подписку
-                </Button>
-              </form>
-            )}
-          </CardFooter>
-        </Card>
-
-        {/* YEARLY Plan */}
-        <Card className="border-2">
-          <CardHeader>
-            <CardTitle className="text-2xl">На 12 месяцев</CardTitle>
-            <CardDescription>Лучшее предложение</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="text-3xl font-bold">
-              2990₽
-              <span className="text-base font-normal text-muted-foreground"> за год</span>
-            </div>
-
-            <div className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300 px-3 py-1 rounded text-sm font-medium inline-block">
-              Экономия 600₽
-            </div>
-
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="font-medium">Всё из месячного плана</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>12 месяцев доступа</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>Экономия 16%</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
-                <span>Единоразовая оплата</span>
-              </li>
-            </ul>
-          </CardContent>
-          <CardFooter>
-            {hasActiveSubscription ? (
-              <Button className="w-full" disabled>
-                Текущий план
-              </Button>
-            ) : (
-              <form action="/api/checkout/create-invoice" method="POST" className="w-full">
-                <input type="hidden" name="plan" value="YEARLY" />
-                <Button type="submit" className="w-full" variant="outline">
-                  Оформить подписку
+                  Купить за 400₽
                 </Button>
               </form>
             )}
@@ -208,8 +150,8 @@ async function PricingPageClient({ userId }: { userId?: string }) {
           <div>
             <h3 className="font-semibold mb-2">Нужно ли продлевать доступ?</h3>
             <p className="text-muted-foreground">
-              Доступ предоставляется единоразово на выбранный период (1 или 12 месяцев).
-              По истечении срока вы можете снова приобрести доступ на нужный период.
+              Доступ предоставляется единоразово на 12 месяцев.
+              По истечении срока вы можете снова приобрести доступ.
             </p>
           </div>
           <div>
