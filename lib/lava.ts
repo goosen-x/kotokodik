@@ -32,9 +32,10 @@ export const lavaClient = LAVA_API_KEY && LAVA_WEBHOOK_SECRET
 
 /**
  * Product configuration
+ * Note: LAVA_PRODUCT_ID should be the Offer ID, not the Product ID
  */
 export const PRODUCT_CONFIG = {
-  productId: LAVA_PRODUCT_ID || '',
+  offerId: LAVA_PRODUCT_ID || '', // This is actually Offer ID from Lava.top
   amount: 400,
   currency: 'RUB',
   name: 'Котокод - образование для детей',
@@ -58,7 +59,7 @@ export async function createPaymentInvoice(params: {
     // Use createOneTimePayment for single payments
     const invoice = await lavaClient.createOneTimePayment(
       params.userEmail,
-      PRODUCT_CONFIG.productId,
+      PRODUCT_CONFIG.offerId,
       'RUB' as any // Currency enum from SDK
     );
 
