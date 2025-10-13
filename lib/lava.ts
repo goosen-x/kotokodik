@@ -7,7 +7,7 @@
  * Documentation: https://dev.lava.top/
  */
 
-import { LavaClient, Currency } from 'lava-top-sdk';
+import { LavaClient, Currency, Periodicity } from 'lava-top-sdk';
 
 // Validate required environment variables
 const LAVA_API_KEY = process.env.LAVA_API_KEY;
@@ -56,11 +56,19 @@ export async function createPaymentInvoice(params: {
   }
 
   try {
-    // Use createOneTimePayment for single payments
-    const invoice = await lavaClient.createOneTimePayment(
+    console.log('Creating Lava invoice with params:', {
+      email: params.userEmail,
+      offerId: PRODUCT_CONFIG.offerId,
+      currency: Currency.RUB,
+      periodicity: Periodicity.ONE_TIME,
+    });
+
+    // Use createInvoice with ONE_TIME periodicity for single payments
+    const invoice = await lavaClient.createInvoice(
       params.userEmail,
       PRODUCT_CONFIG.offerId,
-      Currency.RUB
+      Currency.RUB,
+      Periodicity.ONE_TIME
     );
 
     return {
