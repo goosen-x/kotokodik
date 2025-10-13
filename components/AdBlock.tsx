@@ -18,7 +18,7 @@ export function AdBlock({
   style,
   testMode = false 
 }: AdBlockProps) {
-  const adRef = useRef<HTMLDivElement>(null);
+  const adRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
     if (!testMode && typeof window !== 'undefined' && (window as any).adsbygoogle) {

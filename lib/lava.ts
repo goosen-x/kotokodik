@@ -21,10 +21,10 @@ if (!LAVA_API_KEY || !LAVA_SHOP_ID) {
 }
 
 // Initialize Lava SDK client
-export const lavaClient = LAVA_API_KEY && LAVA_SHOP_ID
+export const lavaClient = LAVA_API_KEY && LAVA_WEBHOOK_SECRET
   ? new LavaClient({
       apiKey: LAVA_API_KEY,
-      shopId: LAVA_SHOP_ID,
+      webhookSecretKey: LAVA_WEBHOOK_SECRET,
     })
   : null;
 
@@ -69,24 +69,19 @@ export async function createSubscriptionInvoice(params: {
   const planConfig = SUBSCRIPTION_PLANS[params.plan];
 
   try {
-    const invoice = await lavaClient.invoice.create({
-      sum: planConfig.amount,
-      orderId: `sub_${params.userId}_${Date.now()}`,
-      shopId: LAVA_SHOP_ID!,
-      hookUrl: `${process.env.NEXT_PUBLIC_URL}/api/webhooks/lava`,
-      successUrl: params.successUrl,
-      failUrl: params.failUrl,
-      expire: 3600, // 1 hour expiration
-      customFields: JSON.stringify({
-        userId: params.userId,
-        userEmail: params.userEmail,
-        plan: params.plan,
-        productType: params.plan === 'MONTHLY' ? 'MONTHLY_SUBSCRIPTION' : 'YEARLY_SUBSCRIPTION',
-      }),
-      comment: planConfig.description,
-    });
+    // Use createOneTimePayment for single payments
+    const invoice = await lavaClient.createOneTimePayment(
+      params.userEmail,
+      planConfig.productId,
+      'RUB' as any // Currency enum from SDK
+    );
 
-    return invoice;
+    return {
+      id: invoice.id,
+      url: invoice.paymentUrl || '',
+      order_id: invoice.id,
+      sum: planConfig.amount,
+    };
   } catch (error) {
     console.error('Failed to create Lava invoice:', error);
     throw error;
@@ -128,7 +123,7 @@ export async function getInvoiceStatus(invoiceId: string) {
   }
 
   try {
-    const invoice = await lavaClient.invoice.get(invoiceId);
+    const invoice = await lavaClient.getInvoices(invoiceId);
     return invoice;
   } catch (error) {
     console.error('Failed to get invoice status:', error);

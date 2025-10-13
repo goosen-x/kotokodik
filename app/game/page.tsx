@@ -270,7 +270,7 @@ export default function GamePage() {
               <div className="mb-4">
                 <CodePresets
                   onInsert={handleInsertPreset}
-                  disabled={gameMode === 'play'}
+                  disabled={false}
                 />
               </div>
             )}
