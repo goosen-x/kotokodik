@@ -1,13 +1,11 @@
 name: Deploy to VDS
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # Only manual trigger, Docker deployment is used instead
 
 env:
   NODE_VERSION: '20'
-  PNPM_VERSION: '8'
+  PNPM_VERSION: '9.9.0'
 
 jobs:
   deploy:
