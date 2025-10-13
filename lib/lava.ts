@@ -7,7 +7,7 @@
  * Documentation: https://dev.lava.top/
  */
 
-import { LavaClient } from 'lava-top-sdk';
+import { LavaClient, Currency } from 'lava-top-sdk';
 
 // Validate required environment variables
 const LAVA_API_KEY = process.env.LAVA_API_KEY;
@@ -60,7 +60,7 @@ export async function createPaymentInvoice(params: {
     const invoice = await lavaClient.createOneTimePayment(
       params.userEmail,
       PRODUCT_CONFIG.offerId,
-      'RUB' as any // Currency enum from SDK
+      Currency.RUB
     );
 
     return {
