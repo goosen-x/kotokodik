@@ -1,11 +1,14 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 
-# Enable pnpm
-RUN corepack enable pnpm
+# Copy package.json first to enable correct pnpm version via corepack
+COPY package.json ./
+
+# Enable pnpm and install specified version from package.json
+RUN corepack enable && corepack prepare pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]") --activate
 
 # Install dependencies
-COPY package*.json pnpm-lock.yaml ./
+COPY pnpm-lock.yaml ./
 RUN pnpm i --frozen-lockfile
 
 # Copy source
