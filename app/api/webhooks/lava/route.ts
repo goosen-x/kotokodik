@@ -99,10 +99,10 @@ async function handlePaymentSuccess(event: any, invoice: any) {
     data: { status: 'success' },
   });
 
-  // Determine subscription plan
-  const plan = customFields.plan || 'MONTHLY';
+  // Set subscription tier and end date
   const tier = 'PREMIUM';
-  const subscriptionEndDate = calculateSubscriptionEndDate(plan);
+  const plan = null; // Single product - no plan distinction
+  const subscriptionEndDate = calculateSubscriptionEndDate();
 
   // Create or update subscription
   const existingSubscription = await prisma.subscription.findFirst({
@@ -177,7 +177,7 @@ async function handleRecurringPayment(event: any, invoice: any) {
   });
 
   if (subscription) {
-    const newEndDate = calculateSubscriptionEndDate(subscription.plan!);
+    const newEndDate = calculateSubscriptionEndDate();
 
     await prisma.subscription.update({
       where: { id: subscription.id },

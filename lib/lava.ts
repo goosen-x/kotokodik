@@ -11,13 +11,15 @@ import { LavaClient } from 'lava-top-sdk';
 
 // Validate required environment variables
 const LAVA_API_KEY = process.env.LAVA_API_KEY;
-const LAVA_SHOP_ID = process.env.LAVA_SHOP_ID;
 const LAVA_WEBHOOK_SECRET = process.env.LAVA_WEBHOOK_SECRET;
-const LAVA_MONTHLY_PRODUCT_ID = process.env.LAVA_MONTHLY_PRODUCT_ID;
-const LAVA_YEARLY_PRODUCT_ID = process.env.LAVA_YEARLY_PRODUCT_ID;
+const LAVA_PRODUCT_ID = process.env.LAVA_PRODUCT_ID;
 
-if (!LAVA_API_KEY || !LAVA_SHOP_ID) {
-  console.warn('Lava.top credentials not configured. Payment functionality will not work.');
+if (!LAVA_API_KEY) {
+  console.warn('Lava.top API key not configured. Payment functionality will not work.');
+}
+
+if (!LAVA_PRODUCT_ID) {
+  console.warn('Lava.top product ID not configured. Payment functionality will not work.');
 }
 
 // Initialize Lava SDK client
@@ -29,50 +31,34 @@ export const lavaClient = LAVA_API_KEY && LAVA_WEBHOOK_SECRET
   : null;
 
 /**
- * Subscription plan configuration
+ * Product configuration
  */
-export const SUBSCRIPTION_PLANS = {
-  MONTHLY: {
-    productId: LAVA_MONTHLY_PRODUCT_ID || '',
-    amount: 299,
-    currency: 'RUB',
-    name: 'Ежемесячная подписка',
-    description: 'Доступ ко всем уровням на 1 месяц',
-    interval: 'month' as const,
-  },
-  YEARLY: {
-    productId: LAVA_YEARLY_PRODUCT_ID || '',
-    amount: 2990,
-    currency: 'RUB',
-    name: 'Годовая подписка',
-    description: 'Доступ ко всем уровням на 1 год (экономия 600₽)',
-    interval: 'year' as const,
-  },
+export const PRODUCT_CONFIG = {
+  productId: LAVA_PRODUCT_ID || '',
+  amount: 400,
+  currency: 'RUB',
+  name: 'Котокод - образование для детей',
+  description: 'Полный доступ ко всем уровням игры',
 } as const;
 
-export type SubscriptionPlanType = keyof typeof SUBSCRIPTION_PLANS;
-
 /**
- * Create a payment invoice for subscription
+ * Create a payment invoice
  */
-export async function createSubscriptionInvoice(params: {
+export async function createPaymentInvoice(params: {
   userId: string;
   userEmail: string;
-  plan: SubscriptionPlanType;
-  successUrl: string;
-  failUrl: string;
+  successUrl?: string;
+  failUrl?: string;
 }) {
   if (!lavaClient) {
     throw new Error('Lava.top client not initialized');
   }
 
-  const planConfig = SUBSCRIPTION_PLANS[params.plan];
-
   try {
     // Use createOneTimePayment for single payments
     const invoice = await lavaClient.createOneTimePayment(
       params.userEmail,
-      planConfig.productId,
+      PRODUCT_CONFIG.productId,
       'RUB' as any // Currency enum from SDK
     );
 
@@ -80,13 +66,16 @@ export async function createSubscriptionInvoice(params: {
       id: invoice.id,
       url: invoice.paymentUrl || '',
       order_id: invoice.id,
-      sum: planConfig.amount,
+      sum: PRODUCT_CONFIG.amount,
     };
   } catch (error) {
     console.error('Failed to create Lava invoice:', error);
     throw error;
   }
 }
+
+// Legacy alias for backward compatibility
+export const createSubscriptionInvoice = createPaymentInvoice;
 
 /**
  * Verify webhook API key
@@ -153,16 +142,11 @@ export function parseLavaWebhook(payload: any): LavaWebhookEvent {
 }
 
 /**
- * Calculate subscription end date based on plan
+ * Calculate subscription end date
+ * By default gives 1 year of access
  */
-export function calculateSubscriptionEndDate(plan: SubscriptionPlanType): Date {
+export function calculateSubscriptionEndDate(): Date {
   const now = new Date();
-
-  if (plan === 'MONTHLY') {
-    now.setMonth(now.getMonth() + 1);
-  } else {
-    now.setFullYear(now.getFullYear() + 1);
-  }
-
+  now.setFullYear(now.getFullYear() + 1);
   return now;
 }

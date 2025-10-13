@@ -9,14 +9,8 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import { createSubscriptionInvoice, SubscriptionPlanType } from '@/lib/lava';
+import { createPaymentInvoice, PRODUCT_CONFIG } from '@/lib/lava';
 import { prisma } from '@/lib/prisma';
-import { z } from 'zod';
-
-// Request validation schema
-const createInvoiceSchema = z.object({
-  plan: z.enum(['MONTHLY', 'YEARLY']),
-});
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,20 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Parse and validate request body
-    const body = await req.json();
-    const validation = createInvoiceSchema.safeParse(body);
-
-    if (!validation.success) {
-      return NextResponse.json(
-        { error: 'Invalid request body', details: validation.error.issues },
-        { status: 400 }
-      );
-    }
-
-    const { plan } = validation.data;
-
-    // 3. Check if user already has an active subscription
+    // 2. Check if user already has an active subscription
     const existingSubscription = await prisma.subscription.findFirst({
       where: {
         userId: session.user.id,
@@ -58,29 +39,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Create invoice with Lava.top
+    // 3. Create invoice with Lava.top
     const baseUrl = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000';
-    const invoice = await createSubscriptionInvoice({
+    const invoice = await createPaymentInvoice({
       userId: session.user.id,
       userEmail: session.user.email,
-      plan: plan as SubscriptionPlanType,
       successUrl: `${baseUrl}/profile?payment=success`,
       failUrl: `${baseUrl}/pricing?payment=failed`,
     });
 
-    // 5. Save invoice to database
+    // 4. Save invoice to database
     await prisma.invoice.create({
       data: {
         userId: session.user.id,
         lavaInvoiceId: invoice.id,
         type: 'payment',
         amount: invoice.sum,
-        currency: 'RUB',
+        currency: PRODUCT_CONFIG.currency,
         status: 'pending',
-        productType: plan === 'MONTHLY' ? 'MONTHLY_SUBSCRIPTION' : 'YEARLY_SUBSCRIPTION',
+        productType: 'YEARLY_SUBSCRIPTION', // 1 year of access
         metadata: {
           orderId: invoice.order_id,
-          plan,
+          product: PRODUCT_CONFIG.name,
         },
       },
     });
