@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         <header className="text-center mb-12">
-          <h1 className="text-5xl font-bold tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
             Онлайн калькуляторы
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -29,7 +29,7 @@ export default function Home() {
                   <CardDescription>{calculator.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full">
+                  <Button variant="outline" className="h-auto w-full whitespace-normal">
                     Перейти к калькулятору →
                   </Button>
                 </CardContent>

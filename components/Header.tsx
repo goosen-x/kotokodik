@@ -8,7 +8,7 @@ export async function Header() {
 
   return (
     <header className="border-b">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+      <div className="container mx-auto flex min-h-16 flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="text-xl font-bold">
           Котокод
         </Link>
@@ -17,7 +17,7 @@ export async function Header() {
           {session?.user ? (
             <UserMenu user={session.user} />
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="ghost" asChild>
                 <Link href="/api/auth/signin">Войти</Link>
               </Button>
