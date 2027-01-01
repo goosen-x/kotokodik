@@ -11,7 +11,13 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
+  gooseui:
+    permissions:
+      contents: read
+    uses: gooselabs-x/gooseui/.github/workflows/site-check.yml@fe7bc037fac251a34fbd31778b69ab615d1b2dd2 # cli-v0.3.0
+
   build-and-push:
+    needs: gooseui
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -38,6 +44,7 @@ jobs:
             type=sha,prefix={{branch}}-
 
       - name: Build and push Docker image
+        id: build
         uses: docker/build-push-action@v5
         with:
           context: .

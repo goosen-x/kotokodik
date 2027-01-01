@@ -8,7 +8,13 @@ env:
   PNPM_VERSION: '9.9.0'
 
 jobs:
+  gooseui:
+    permissions:
+      contents: read
+    uses: gooselabs-x/gooseui/.github/workflows/site-check.yml@fe7bc037fac251a34fbd31778b69ab615d1b2dd2 # cli-v0.3.0
+
   deploy:
+    needs: gooseui
     runs-on: ubuntu-latest
     
     steps:

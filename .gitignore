@@ -54,3 +54,7 @@ deploy.tar.gz
 backup-*.tar.gz
 
 /lib/generated/prisma
+
+test-results/
+
+playwright-report/
